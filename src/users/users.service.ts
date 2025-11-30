@@ -31,4 +31,37 @@ export class UsersService {
   async findByEmail(email: string) {
     return this.usersRepo.findOne({ where: { email } });
   }
+
+  async findById(id: string) {
+    return this.usersRepo.findOne({ where: { id } });
+  }
+
+  async findAll() {
+    return this.usersRepo.find({
+      select: ['id', 'email', 'role', 'createdAt', 'updatedAt'],
+    });
+  }
+
+  async update(id: string, updates: Partial<User>) {
+    const user = await this.findById(id);
+    if (!user) {
+      throw new ConflictException('User not found');
+    }
+
+    if (updates.password) {
+      updates.password = await bcrypt.hash(updates.password, 10);
+    }
+
+    Object.assign(user, updates);
+    return this.usersRepo.save(user);
+  }
+
+  async remove(id: string) {
+    const user = await this.findById(id);
+    if (!user) {
+      throw new ConflictException('User not found');
+    }
+    await this.usersRepo.remove(user);
+    return { message: 'User deleted successfully' };
+  }
 }

@@ -1,98 +1,274 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# NestJS User Management API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A complete RESTful API built with NestJS, TypeORM, and PostgreSQL, featuring user management, authentication, and authorization.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+---
 
-## Description
+## Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+* Full CRUD operations for user management
+* JWT authentication (token-based authentication)
+* Role-based authorization (admin and user roles)
+* Input validation using class-validator
+* PostgreSQL database integration using TypeORM
+* Secure password hashing with bcrypt
+* Well-structured and maintainable codebase
+* Unit test setup using Jest
 
-## Project setup
+---
 
-```bash
-$ npm install
-```
+## Tech Stack
 
-## Compile and run the project
+| Layer          | Technology            |
+| -------------- | --------------------- |
+| Framework      | NestJS                |
+| Language       | TypeScript            |
+| Database       | PostgreSQL            |
+| ORM            | TypeORM               |
+| Authentication | JWT (JSON Web Tokens) |
+| Validation     | class-validator       |
+| Testing        | Jest                  |
 
-```bash
-# development
-$ npm run start
+---
 
-# watch mode
-$ npm run start:dev
+## Prerequisites
 
-# production mode
-$ npm run start:prod
-```
+* Node.js (v18 or higher)
+* PostgreSQL (v12 or higher)
+* npm or yarn
 
-## Run tests
+---
+
+## Installation
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## Environment Variables
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+```
+DATABASE_URL=postgresql://username:password@host:5432/database_name
+JWT_SECRET=your-jwt-secret
+JWT_EXPIRES_IN=1h
+PORT=3000
+
+```
+
+## Running the Application
+
+### Development
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm run dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### Production
 
-## Resources
+```bash
+npm run start:prod
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+The API will be available at:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```
+http://localhost:3000
+```
 
-## Support
+---
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## Database Setup
 
-## Stay in touch
+1. Create a PostgreSQL database
+2. Update `DATABASE_URL` inside `.env` with your connection string
+3. Tables will be automatically created at startup (TypeORM synchronize enabled)
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+---
+
+## Testing
+
+| Test Type     | Command              |
+| ------------- | -------------------- |
+| Unit tests    | `npm run test`       |
+| Watch mode    | `npm run test:watch` |
+| Test coverage | `npm run test:cov`   |
+| E2E tests     | `npm run test:e2e`   |
+
+---
+
+## API Endpoints
+
+### Authentication
+
+#### Register User
+
+```
+POST /users/register
+Content-Type: application/json
+```
+
+Body:
+
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+#### Login
+
+```
+POST /auth/login
+Content-Type: application/json
+```
+
+Body:
+
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+Response:
+
+```json
+{
+  "accessToken": "jwt-token"
+}
+```
+
+---
+
+### User Management (Protected Endpoints)
+
+Authorization header required:
+
+```
+Authorization: Bearer <jwt-token>
+```
+
+#### Get all users (Admin only)
+
+```
+GET /users
+```
+
+#### Get user by ID (Authenticated users)
+
+```
+GET /users/:id
+```
+
+#### Update user
+
+```
+PUT /users/:id
+Content-Type: application/json
+```
+
+Body:
+
+```json
+{
+  "email": "newemail@example.com",
+  "password": "newpassword123",
+  "role": "user"
+}
+```
+
+#### Delete user (Admin only)
+
+```
+DELETE /users/:id
+```
+
+---
+
+## Database Schema
+
+### Users Table
+
+| Column    | Type      | Description                 |
+| --------- | --------- | --------------------------- |
+| id        | UUID      | Primary key                 |
+| email     | VARCHAR   | Unique email address        |
+| password  | VARCHAR   | Hashed password             |
+| role      | VARCHAR   | User role (default: 'user') |
+| createdAt | TIMESTAMP | Creation timestamp          |
+| updatedAt | TIMESTAMP | Last update timestamp       |
+
+---
+
+## Authorization Roles
+
+| Role  | Permissions                               |
+| ----- | ----------------------------------------- |
+| user  | Access own profile and update own details |
+| admin | Manage all users and delete users         |
+
+---
+
+## Project Structure
+
+```
+src/
+├── auth/
+│   ├── auth.controller.ts
+│   ├── auth.service.ts
+│   ├── auth.module.ts
+│   ├── jwt.strategy.ts
+│   ├── jwt-auth.guard.ts
+│   ├── roles.guard.ts
+│   ├── roles.decorator.ts
+│   ├── current-user.decorator.ts
+│   └── login.dto.ts
+├── users/
+│   ├── users.controller.ts
+│   ├── users.service.ts
+│   ├── users.module.ts
+│   ├── user.entity.ts
+│   └── dto/
+│       ├── create-user.dto.ts
+│       └── update-user.dto.ts
+├── app.module.ts
+└── main.ts
+```
+
+---
+
+## Error Handling
+
+| Status Code | Meaning                                 |
+| ----------- | --------------------------------------- |
+| 200         | OK                                      |
+| 201         | Created                                 |
+| 400         | Bad Request (validation errors)         |
+| 401         | Unauthorized (invalid or missing token) |
+| 403         | Forbidden (insufficient permissions)    |
+| 409         | Conflict (duplicate email)              |
+| 500         | Internal Server Error                   |
+
+---
+
+## GitHub Repository
+
+```
+https://github.com/sargunesh25/Nest_Assessment
+```
+
+---
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is licensed under the MIT License.
+
+---
+
+## Author
+
+Built using the NestJS framework
